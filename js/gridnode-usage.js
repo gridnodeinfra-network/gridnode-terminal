@@ -35,16 +35,35 @@
       isNewSession = true;
     }
 
-    function signedInUserId() {
+    function storedAuthSession() {
+      /* The durable synchronous evidence of a cloud session is the
+       * Supabase JS persisted auth token (the same key pattern the app
+       * itself scans in gridnode-app.js). Scan by pattern, not only the
+       * exact key, and tolerate the stored session being nested. */
       try {
-        const raw = localStorage.getItem(AUTH_TOKEN_KEY);
+        let raw = localStorage.getItem(AUTH_TOKEN_KEY);
+        if (!raw) {
+          const keys = Object.keys(localStorage);
+          for (let i = 0; i < keys.length; i++) {
+            if (/^sb-.*-auth-token$/.test(keys[i])) { raw = localStorage.getItem(keys[i]); break; }
+          }
+        }
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        const id = parsed && parsed.user && parsed.user.id;
-        return typeof id === 'string' && id.length >= 8 ? id : null;
+        return parsed && typeof parsed === 'object' ? parsed : null;
       } catch (e) {
         return null;
       }
+    }
+
+    function signedInUserId() {
+      const parsed = storedAuthSession();
+      if (!parsed) return null;
+      const user = parsed.user
+        || (parsed.currentSession && parsed.currentSession.user)
+        || (parsed.session && parsed.session.user);
+      const id = user && user.id;
+      return typeof id === 'string' && id.length >= 8 ? id : null;
     }
 
     function referrerHost() {
@@ -115,10 +134,24 @@
       try { return !!localStorage.getItem('gn_legal_accept_v1'); } catch (e) { return false; }
     }
     function isLocalOnly() {
+      /* Cloud evidence wins: a stored Supabase auth session means this
+       * visitor is a signed-in cloud user. activateSession() persists
+       * gn_session_v2 for LOCAL sessions only, so a missing record is the
+       * normal state for cloud users, never proof of a local session.
+       * (The previous read, !JSON.parse(s).cloud, matched a session shape
+       * the app no longer writes: the local record is {type:'local',...}
+       * with no .cloud field, and cloud sessions write no record at all,
+       * so every visitor classified as local-only and the flow went silent.) */
+      if (signedInUserId()) return false;
       try {
         const s = localStorage.getItem('gn_session_v2');
         if (!s) return true;
-        return !JSON.parse(s).cloud;
+        const parsed = JSON.parse(s);
+        if (!parsed || typeof parsed !== 'object') return true;
+        if (parsed.type === 'local') return true;
+        if (parsed.cloud) return false;
+        if (parsed.type && parsed.type !== 'local') return false;
+        return true;
       } catch (e) { return true; }
     }
     function gatedSend(name, extra) {

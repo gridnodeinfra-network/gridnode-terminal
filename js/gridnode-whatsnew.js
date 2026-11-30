@@ -329,6 +329,19 @@
       }
     },
     '__CURRENT_BUILD__': {
+      version: '1.4.2', title: 'SIGNAL RESTORED', date: '2026-11-30',
+      en: {
+        FIXED: [
+          'Behind the scenes: our privacy-clean visit counter silently stopped reporting in November, so signed-in visits were not being counted at all. It reports again, and visits now link to your account only while you are signed in. Local-only mode still sends nothing, exactly as promised.'
+        ]
+      },
+      es: {
+        FIXED: [
+          'Tras bambalinas: nuestro contador de visitas, limpio de privacidad, dejó de reportar en silencio en noviembre, así que las visitas con sesión iniciada no se contaban. Ya reporta de nuevo, y las visitas se enlazan a tu cuenta solo mientras tienes la sesión iniciada. El modo solo local sigue sin enviar nada, tal como se prometió.'
+        ]
+      }
+    },
+    '20261104.e59a1cb': {
       version: '1.4.1', title: 'FIRST SCREEN', date: '2026-11-04',
       en: {
         FIXED: [
