@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { corsHeaders } from "../_shared/cors.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 /* GRID//NODE NODE KEY gateway.
@@ -32,31 +33,6 @@ const GATE_SINCE_ISO = "2026-09-15T00:00:00Z";
 // key validation and first sign-in.
 const GRANT_TTL_MS = 7 * 24 * 3600 * 1000;
 
-const ALLOWED_ORIGINS = [
-  "https://gridnode.network",
-  "https://www.gridnode.network",
-  "http://localhost:3000",
-  "http://localhost:8080",
-  "http://127.0.0.1:3000",
-  "http://127.0.0.1:8080",
-];
-
-function isAllowedOrigin(origin: string | null): boolean {
-  if (!origin) return false;
-  if (ALLOWED_ORIGINS.includes(origin)) return true;
-  return /^https:\/\/[a-z0-9-]+\.gridnode\.pages\.dev$/.test(origin);
-}
-
-function corsHeaders(req: Request): Record<string, string> {
-  const headers: Record<string, string> = {
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "authorization, apikey, content-type",
-    "Access-Control-Max-Age": "86400",
-  };
-  const origin = req.headers.get("origin");
-  if (isAllowedOrigin(origin)) headers["Access-Control-Allow-Origin"] = origin!;
-  return headers;
-}
 
 function json(req: Request, data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
