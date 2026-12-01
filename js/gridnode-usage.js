@@ -16,6 +16,7 @@
     const SUPABASE_URL = 'https://quwbmhxgteyykujydvii.supabase.co';
     const ANON_KEY = 'sb_publishable_rWPuL8wGfe2zok4cYNENng_L6n2Qttu';
     const ENDPOINT = SUPABASE_URL + '/rest/v1/usage_events';
+    const RPC_ENDPOINT = SUPABASE_URL + '/rest/v1/rpc/track_usage_event';
     const AUTH_TOKEN_KEY = 'sb-quwbmhxgteyykujydvii-auth-token';
     const SID_KEY = 'gn_usage_sid';
 
@@ -66,6 +67,14 @@
       return typeof id === 'string' && id.length >= 8 ? id : null;
     }
 
+    function storedAccessToken() {
+      const parsed = storedAuthSession();
+      if (!parsed) return null;
+      const session = parsed.currentSession || parsed.session || parsed;
+      const token = session && session.access_token;
+      return typeof token === 'string' && token.length >= 16 ? token : null;
+    }
+
     function referrerHost() {
       try {
         return document.referrer ? new URL(document.referrer).hostname.slice(0, 128) : '';
@@ -96,6 +105,20 @@
       };
     }
 
+    function directInsert(payload) {
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          apikey: ANON_KEY,
+          Authorization: 'Bearer ' + ANON_KEY,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => { /* silent: tracking must never surface errors */ });
+    }
+
     function send(eventName, extra) {
       try {
         const name = String(eventName || '').slice(0, 64);
@@ -108,17 +131,37 @@
           if (typeof extra.lang === 'string') payload.lang = extra.lang.slice(0, 16);
           if (typeof extra.auth_method === 'string') payload.auth_method = extra.auth_method.slice(0, 32);
         }
-        fetch(ENDPOINT, {
+        /* Identified events go through track_usage_event, which derives
+         * the user id from this session's JWT server-side; the id in the
+         * direct-insert payload is self-asserted and forgeable with the
+         * public key (audit finding 6). The RPC ships in a migration that
+         * may not be applied yet, so any RPC failure falls back to the
+         * direct insert, which keeps working against the current schema. */
+        const token = payload.user_id ? storedAccessToken() : null;
+        if (!token) { directInsert(payload); return; }
+        const rpcBody = {
+          p_session_id: payload.session_id,
+          p_event: payload.event,
+          p_path: payload.path,
+          p_host: payload.host,
+          p_lang: payload.lang,
+          p_referrer_host: payload.referrer_host,
+          p_app_version: payload.app_version,
+          p_auth_method: typeof payload.auth_method === 'string' ? payload.auth_method : null
+        };
+        fetch(RPC_ENDPOINT, {
           method: 'POST',
           headers: {
             apikey: ANON_KEY,
-            Authorization: 'Bearer ' + ANON_KEY,
+            Authorization: 'Bearer ' + token,
             'Content-Type': 'application/json',
             Prefer: 'return=minimal'
           },
-          body: JSON.stringify(payload),
+          body: JSON.stringify(rpcBody),
           keepalive: true
-        }).catch(() => { /* silent: tracking must never surface errors */ });
+        }).then((res) => {
+          if (!res || !res.ok) directInsert(payload);
+        }).catch(() => { directInsert(payload); });
       } catch (e) {
         /* silent */
       }

@@ -137,9 +137,11 @@ serve(async (req) => {
   const rawShots = Array.isArray(body.shots) ? body.shots : [];
   const shots = rawShots
     .slice(0, 2000)
-    .map((s) => ({ date: String(s.date || ""), med: String(s.med || "") }))
-    .filter((s) => Number.isFinite(new Date(s.date).getTime()) && new Date(s.date).getTime() <= now)
-    .sort((a, b) => new Date(a.date) - new Date(b.date));
+    // Parse each date once; the filter/sort below used to re-parse per
+    // check and per comparison.
+    .map((s) => { const date = String(s.date || ""); return { date, med: String(s.med || ""), t: new Date(date).getTime() }; })
+    .filter((s) => Number.isFinite(s.t) && s.t <= now)
+    .sort((a, b) => a.t - b.t);
   if (!shots.length) return json(req, { empty: true });
 
   const med = String(body.med || "");
