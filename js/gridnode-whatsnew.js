@@ -329,6 +329,19 @@
       }
     },
     '__CURRENT_BUILD__': {
+      version: '1.4.3', title: 'HARDENED', date: '2026-12-01',
+      en: {
+        SECURITY: [
+          'A hardening pass across sign-in and invites: passkey sign-in is stricter and more reliable, invite keys are handled more carefully, and the visit counter now proves visits from your session instead of taking them on trust. Nothing about how you use the grid changes.'
+        ]
+      },
+      es: {
+        SECURITY: [
+          'Una pasada de refuerzo en el acceso y las invitaciones: el inicio con llave de acceso es más estricto y fiable, las claves de invitación se manejan con más cuidado, y el contador de visitas ahora comprueba las visitas desde tu sesión en lugar de aceptarlas sin más. Nada cambia en cómo usas la grid.'
+        ]
+      }
+    },
+    '20261130.b076c46': {
       version: '1.4.2', title: 'SIGNAL RESTORED', date: '2026-11-30',
       en: {
         FIXED: [
