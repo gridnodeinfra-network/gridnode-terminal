@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { corsHeaders } from "../_shared/cors.ts";
 
 /* GRID//NODE phase-state edge function.
  * Server-side home of the Phase Engine template structure: protocol arcs
@@ -16,31 +17,6 @@ import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
  *      progress, phaseIndex, phaseId }
  */
 
-const ALLOWED_ORIGINS = [
-  "https://gridnode.network",
-  "https://www.gridnode.network",
-  "http://localhost:3000",
-  "http://localhost:8080",
-  "http://127.0.0.1:3000",
-  "http://127.0.0.1:8080",
-];
-
-function isAllowedOrigin(origin) {
-  if (!origin) return false;
-  if (ALLOWED_ORIGINS.includes(origin)) return true;
-  return /^https:\/\/[a-z0-9-]+\.gridnode\.pages\.dev$/.test(origin);
-}
-
-function corsHeaders(req) {
-  const headers = {
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "authorization, apikey, content-type",
-    "Access-Control-Max-Age": "86400",
-  };
-  const origin = req.headers.get("origin");
-  if (isAllowedOrigin(origin)) headers["Access-Control-Allow-Origin"] = origin;
-  return headers;
-}
 
 function json(req, data, status = 200) {
   return new Response(JSON.stringify(data), {

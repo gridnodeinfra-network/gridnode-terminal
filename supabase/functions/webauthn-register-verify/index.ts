@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.7";
 import { verifyRegistrationResponse } from "https://esm.sh/@simplewebauthn/server@10.0.0";
 import {
   SUPABASE_URL, SERVICE_ROLE_KEY, RP_ID,
-  allowedOrigins, corsHeaders, json, text, verifyChallengeToken, consumeChallenge,
+  expectedOriginsFor, corsHeaders, json, text, verifyChallengeToken, consumeChallenge,
   checkRateLimit, recordAudit, clientInfo,
 } from "../_shared/webauthn.ts";
 
@@ -62,13 +62,14 @@ async function handle(req: Request): Promise<Response> {
   }
 
   let verification: Awaited<ReturnType<typeof verifyRegistrationResponse>> | null = null;
-  for (const origin of allowedOrigins()) {
+  for (const origin of expectedOriginsFor(body.attResp)) {
     try {
       const attempt = await verifyRegistrationResponse({
         response: body.attResp,
         expectedChallenge: payload.challenge!,
         expectedOrigin: origin,
         expectedRPID: RP_ID,
+        requireUserVerification: true,
       });
       if (attempt.verified) { verification = attempt; break; }
     } catch (_) { /* try next allowed origin */ }

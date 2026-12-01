@@ -16,7 +16,12 @@ async function handle(req: Request): Promise<Response> {
   // Email is required: we never enumerate credentials across the whole project.
   const email = String(body.email || "").trim().toLowerCase();
   if (!email) return text("email required", 400);
-  if (!(await checkRateLimit(admin, `authn_options:${email}`, 20, 15 * 60 * 1000))) {
+  // Bucketing: per-IP (caps one source rotating through emails, the same
+  // IP-keyed approach as redeem-node-key) plus per IP+email pair. There is
+  // deliberately NO email-only bucket: it let anyone lock a victim's
+  // passkey sign-in by spraying their address from anywhere.
+  if (!(await checkRateLimit(admin, `authn_options_ip:${ip}`, 20, 15 * 60 * 1000)) ||
+      !(await checkRateLimit(admin, `authn_options_pair:${ip}:${email}`, 20, 15 * 60 * 1000))) {
     await recordAudit(admin, { event: "authenticate_options", success: false, error: "rate_limited", ip, user_agent: userAgent });
     return text("rate limited", 429);
   }
@@ -28,12 +33,22 @@ async function handle(req: Request): Promise<Response> {
   // real private key; the verify endpoint's signature check is the real gate.
   let boundUserId: string | null = null;
   let allowCredentials: Array<{ id: string; type: string }> = [];
-  const adminResponse = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?filter=${encodeURIComponent(email)}`, {
-    headers: { "apikey": SERVICE_ROLE_KEY, "Authorization": `Bearer ${SERVICE_ROLE_KEY}` },
-  });
-  const adminBody = await adminResponse.json().catch(() => ({}));
-  const user = Array.isArray(adminBody.users) ? adminBody.users[0] : null;
-  if (user && String(user.email || "").toLowerCase() === email) {
+  // The GoTrue filter is a substring search, so the target account can sit
+  // anywhere in the result set (or on a later page). Scan every page for an
+  // exact email match; checking only users[0] silently broke passkey
+  // sign-in whenever another account's email contained the target string.
+  let user: { id: string; email?: string } | null = null;
+  const perPage = 50;
+  for (let page = 1; !user; page++) {
+    const adminResponse = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?filter=${encodeURIComponent(email)}&page=${page}&per_page=${perPage}`, {
+      headers: { "apikey": SERVICE_ROLE_KEY, "Authorization": `Bearer ${SERVICE_ROLE_KEY}` },
+    });
+    const adminBody = await adminResponse.json().catch(() => ({}));
+    const users = Array.isArray(adminBody.users) ? adminBody.users : [];
+    user = users.find((candidate: { email?: string }) => String(candidate.email || "").toLowerCase() === email) ?? null;
+    if (users.length < perPage) break;
+  }
+  if (user) {
     const { data: credentials } = await admin.from("webauthn_credentials")
       .select("credential_id")
       .eq("user_id", user.id)
@@ -57,7 +72,7 @@ async function handle(req: Request): Promise<Response> {
   const options = await generateAuthenticationOptions({
     rpID: RP_ID,
     allowCredentials,
-    userVerification: "preferred",
+    userVerification: "required",
   });
   const challengeToken = await signChallenge(options.challenge, boundUserId, "authenticate");
   try {

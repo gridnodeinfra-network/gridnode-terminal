@@ -24,6 +24,27 @@ export function isAllowedOrigin(origin: string | null): boolean {
   return false;
 }
 
+// Candidate expected origins for verifying a WebAuthn response: the static
+// list, plus the response's own origin when it passes the same predicate
+// CORS uses (isAllowedOrigin). Per-deploy preview hostnames cannot be in a
+// static list, so without this every preview verification failed while CORS
+// happily allowed the origin. The library still compares the origin string
+// exactly against the signed clientDataJSON; origins outside the predicate
+// are never added, so production strictness is unchanged.
+export function expectedOriginsFor(response: any): string[] {
+  const origins = allowedOrigins();
+  try {
+    const clientDataJSON = response?.response?.clientDataJSON;
+    if (typeof clientDataJSON === "string" && clientDataJSON) {
+      const parsed = JSON.parse(new TextDecoder().decode(base64UrlToBytes(clientDataJSON)));
+      if (typeof parsed?.origin === "string" && isAllowedOrigin(parsed.origin) && !origins.includes(parsed.origin)) {
+        origins.push(parsed.origin);
+      }
+    }
+  } catch { /* malformed response: static list only, verification will fail */ }
+  return origins;
+}
+
 export function base64UrlToBytes(value: string): Uint8Array {
   const normalized = String(value || "").replace(/-/g, "+").replace(/_/g, "/");
   const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
@@ -76,8 +97,16 @@ export async function verifyChallengeToken(token: string | undefined | null): Pr
   if (!payloadB64 || !sigB64) return null;
   const enc = new TextEncoder();
   const key = await hmacKey();
-  const sig = Uint8Array.from(atob(sigB64), (c) => c.charCodeAt(0));
-  const payloadText = atob(payloadB64);
+  // The token is attacker-controlled: invalid base64 must read as a bad
+  // token (400), not throw out of atob and surface as a 500.
+  let sig: Uint8Array;
+  let payloadText: string;
+  try {
+    sig = Uint8Array.from(atob(sigB64), (c) => c.charCodeAt(0));
+    payloadText = atob(payloadB64);
+  } catch {
+    return null;
+  }
   const ok = await crypto.subtle.verify("HMAC", key, sig, enc.encode(payloadText));
   if (!ok) return null;
   try {
