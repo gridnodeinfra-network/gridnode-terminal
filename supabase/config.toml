@@ -424,3 +424,20 @@ verify_jwt = false
 verify_jwt = false
 [functions.webauthn-authenticate-verify]
 verify_jwt = false
+
+# The remaining functions self-enforce auth as documented in their own
+# headers: redeem-node-key is a deliberately public validate endpoint
+# (consume/status verify the user JWT in-handler), delete-account verifies
+# the caller's JWT manually, and phase-state / pk-curve are pure
+# computation over caller-supplied records. Declared here so this file is
+# the source of truth for CLI deploys; scripts/deploy-function.py deploys
+# via the Management API (which ignores config.toml) and still sets
+# verify_jwt=false itself as the safeguard for that path.
+[functions.redeem-node-key]
+verify_jwt = false
+[functions.delete-account]
+verify_jwt = false
+[functions.phase-state]
+verify_jwt = false
+[functions.pk-curve]
+verify_jwt = false
