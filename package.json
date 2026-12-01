@@ -8,6 +8,7 @@
     "verify": "node scripts/verify-build.mjs",
     "dev": "vite",
     "preview": "vite preview",
+    "test:webauthn": "node scripts/test-webauthn-handlers.cjs",
     "test:integrity": "node scripts/test-record-integrity.cjs",
     "test:data-integrity": "node scripts/test-data-integrity.cjs",
     "test:reliability": "node scripts/test-reliability-v8.cjs",
