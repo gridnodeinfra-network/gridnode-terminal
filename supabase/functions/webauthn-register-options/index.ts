@@ -37,7 +37,7 @@ async function handle(req: Request): Promise<Response> {
     userName: user.email ?? user.id,
     userID: new TextEncoder().encode(user.id),
     excludeCredentials: (existing ?? []).map((row: { credential_id: string }) => ({ id: row.credential_id, type: "public-key" })),
-    authenticatorSelection: { userVerification: "preferred" },
+    authenticatorSelection: { userVerification: "required" },
     attestationType: "none",
   });
   const challengeToken = await signChallenge(options.challenge, user.id, "register");
