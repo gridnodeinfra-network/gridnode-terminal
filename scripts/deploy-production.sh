@@ -157,7 +157,7 @@ echo "   Content markers found: $MARKERS_FOUND / 7 (stamp $EXPECTED_STAMP confir
 echo ""
 echo "🧪 Verifying asset MIME types..."
 ASSET_OK=true
-for path in "/js/gridnode-bundle.js?v=$EXPECTED_STAMP" "/css/gridnode-native.css?v=$EXPECTED_STAMP" "/sw.js" "/manifest.json"; do
+for path in "/js/gridnode-bundle.js?v=$EXPECTED_STAMP" "/css/native/00-base.css?v=$EXPECTED_STAMP" "/sw.js" "/manifest.json"; do
   MIME=$(curl -sSI -L "${PROD_URL}${path}" 2>/dev/null | grep -i 'content-type' | tr -d '\r' | awk '{print $2}')
   if [[ "$MIME" == "text/html" ]]; then
     printf '   ❌ %s → %s (should NOT be text/html)\n' "$path" "$MIME"
