@@ -26,6 +26,15 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 
+// Grant tokens are HMAC-signed with the service-role key. If that key is
+// missing the function must refuse to start: falling back to the public
+// anon key would let anyone forge grant tokens (audit finding 17).
+if (!SUPABASE_URL || !SERVICE_ROLE_KEY || !ANON_KEY) {
+  throw new Error(
+    "redeem-node-key: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and SUPABASE_ANON_KEY must all be set",
+  );
+}
+
 // Users created before this instant are grandfathered (no key required).
 const GATE_SINCE_ISO = "2026-09-15T00:00:00Z";
 // Grant tokens live 7 days: covers the email-confirmation gap between
@@ -67,7 +76,7 @@ function json(req: Request, data: unknown, status = 200): Response {
 
 async function hmacKey(): Promise<CryptoKey> {
   const enc = new TextEncoder();
-  const secret = SERVICE_ROLE_KEY || ANON_KEY;
+  const secret = SERVICE_ROLE_KEY;
   return await crypto.subtle.importKey(
     "raw", enc.encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"],
@@ -120,8 +129,15 @@ async function verifyGrant(token: string): Promise<GrantPayload | null> {
 }
 
 function clientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for") || "";
-  return fwd.split(",")[0]?.trim() || "unknown";
+  // x-forwarded-for grows by appending at each proxy hop: the FIRST entry
+  // is whatever the client claimed and is freely spoofable. The LAST
+  // entry is the peer the outermost platform proxy actually observed, so
+  // it is the only entry a client cannot forge (audit finding 9).
+  const parts = (req.headers.get("x-forwarded-for") || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return parts.length ? parts[parts.length - 1] : "unknown";
 }
 
 serve(async (req: Request) => {
@@ -151,10 +167,19 @@ serve(async (req: Request) => {
 
   // ---- validate: public, rate-limited, atomic check+reserve+grant-store ----
   if (action === "validate") {
-    const { data: allowed } = await rpc.rpc("node_key_rate_limit_check", {
+    // Per-client bucket keyed on the platform-observed IP (see clientIp),
+    // plus a generous global bucket as a backstop that trips only at
+    // attack volume and bounds the damage if per-IP keying is defeated.
+    // Both checks fail closed: an RPC error yields data = null, which is
+    // not `true`, so the request is rejected (audit finding 9).
+    const { data: ipAllowed } = await rpc.rpc("node_key_rate_limit_check", {
       p_bucket: `nodekey:${clientIp(req)}`, p_max: 20, p_window_ms: 10 * 60 * 1000,
     });
-    if (allowed !== true) return json(req, { ok: false, reason: "RATE_LIMITED" }, 429);
+    if (ipAllowed !== true) return json(req, { ok: false, reason: "RATE_LIMITED" }, 429);
+    const { data: globalAllowed } = await rpc.rpc("node_key_rate_limit_check", {
+      p_bucket: "nodekey:global", p_max: 600, p_window_ms: 10 * 60 * 1000,
+    });
+    if (globalAllowed !== true) return json(req, { ok: false, reason: "RATE_LIMITED" }, 429);
 
     const code = normalizeCode(body.code);
     if (!/^NODE[A-Z0-9]{6}$/.test(code)) {
