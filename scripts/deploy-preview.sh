@@ -2,6 +2,11 @@
 # Source nvm to get Node v22 (wrangler requires it)
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+# DEPRECATED as an entry point: the canonical preview deploy is
+# ./deploy-gridnode.sh (six gates, see docs/DEPLOY-GATES.md). This script
+# only uploads a pre-staged .staging/ directory with none of those gates;
+# it is kept because existing runbooks reference it, not for new use.
+#
 # GRID//NODE preview deploy — source-verified, fail-safe
 #
 # Deploys a pre-populated staging directory to the Cloudflare Pages preview branch.
