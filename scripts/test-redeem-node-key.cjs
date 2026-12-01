@@ -185,7 +185,17 @@ async function loadHandler(env) {
   globalThis.__nkEnv = env;
   globalThis.__nkHandler = undefined;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'redeem-node-key-test-'));
-  const tmp = path.join(dir, 'redeem-node-key.ts');
+  // Mirror the functions tree: the handler imports ../_shared/cors.ts, so
+  // the temp copy must sit in a redeem-node-key/ folder beside a _shared/ copy.
+  const fnDir = path.join(dir, 'redeem-node-key');
+  const sharedDir = path.join(dir, '_shared');
+  fs.mkdirSync(fnDir, { recursive: true });
+  fs.mkdirSync(sharedDir, { recursive: true });
+  fs.copyFileSync(
+    path.join(__dirname, '..', 'supabase', 'functions', '_shared', 'cors.ts'),
+    path.join(sharedDir, 'cors.ts')
+  );
+  const tmp = path.join(fnDir, 'redeem-node-key.ts');
   fs.writeFileSync(tmp, preamble + replaced);
   await import(pathToFileURL(tmp).href);
   const handler = globalThis.__nkHandler;

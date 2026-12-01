@@ -41,7 +41,17 @@ async function loadHandler() {
   );
   if (replaced === raw) throw new Error('could not stub the deno.land serve import in ' + SOURCE);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pk-curve-test-'));
-  const tmp = path.join(dir, 'pk-curve.mjs');
+  // Mirror the functions tree: the handler imports ../_shared/cors.ts, so
+  // the temp copy must sit in a pk-curve/ folder beside a _shared/ copy.
+  const fnDir = path.join(dir, 'pk-curve');
+  const sharedDir = path.join(dir, '_shared');
+  fs.mkdirSync(fnDir, { recursive: true });
+  fs.mkdirSync(sharedDir, { recursive: true });
+  fs.copyFileSync(
+    path.join(__dirname, '..', 'supabase', 'functions', '_shared', 'cors.ts'),
+    path.join(sharedDir, 'cors.ts')
+  );
+  const tmp = path.join(fnDir, 'pk-curve.mjs');
   fs.writeFileSync(tmp, replaced);
   await import(pathToFileURL(tmp).href);
   const handler = globalThis.__pkCurveHandler;
