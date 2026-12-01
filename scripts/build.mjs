@@ -2,6 +2,9 @@
 /* GRID//NODE Phase 1 build pipeline.
  *
  * Assembles dist/ from the working tree WITHOUT reorganizing it:
+ *   0. `npm run build` first regenerates js/gridnode-bundle.js and the lazy
+ *      chunks via scripts/build-bundle.sh, so dist/ can never ship a stale
+ *      bundle built from older module sources.
  *   1. Computes a single BUILD_ID (date + git short SHA).
  *   2. Stamps every ?v= query in index.html with the BUILD_ID.
  *   3. Stamps sw.js (RELEASE + CACHE_NAME derived from BUILD_ID).

@@ -4,7 +4,7 @@
   "version": "1.4.2",
   "description": "QA harness dependencies for GRID//NODE (mobile shell, contrast audits). No runtime deps \u2014 dev only.",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "bash scripts/build-bundle.sh && node scripts/build.mjs",
     "verify": "node scripts/verify-build.mjs",
     "dev": "vite",
     "preview": "vite preview",
