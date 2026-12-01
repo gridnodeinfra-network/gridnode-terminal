@@ -1,5 +1,31 @@
--- GRID//NODE v2.0.1 cloud data model
+-- GRID//NODE v2.0.1 cloud data model — PARTIAL, migrations are canonical.
 -- Safe to run repeatedly in the Supabase SQL editor.
+--
+-- This file defines ONLY the base tables (profiles, shots, weights,
+-- workspaces) and their row-level security. A database built from this
+-- file alone is NOT the live schema: the systems below exist only in
+-- supabase/migrations/ (apply them in filename order after this file),
+-- plus the WebAuthn tables in supabase/webauthn-schema.sql.
+--
+--   NODE KEY invite gate — public.node_keys, node_key_redemptions,
+--     node_key_grants, node_key_rate_limits and the definer functions:
+--     migrations/20260914_node_keys.sql, 20260914_node_key_definers.sql,
+--     20260914_node_key_ratelimit.sql, 20260915_node_key_hardening.sql,
+--     20260918_node_key_read_grants.sql
+--   Usage analytics — public.usage_events (+ auth_method column):
+--     migrations/20260923_usage_events.sql,
+--     20260924_usage_events_auth_method.sql
+--   Waitlist — public.waitlist, private.notify_config and the
+--     waitlist_notify_ins trigger:
+--     migrations/20260924_waitlist.sql, 20261101_waitlist_notify.sql
+--   Cloud record integrity — extra constraints/indexes on shots/weights:
+--     migrations/20260907120000_cloud_record_integrity.sql
+--   WebAuthn — public.webauthn_credentials, webauthn_audit_log,
+--     webauthn_challenges, webauthn_rate_limits and the rate-limit
+--     function: supabase/webauthn-schema.sql and
+--     migrations/20260802170000_webauthn_security.sql,
+--     20260924_webauthn_ratelimit_fix.sql,
+--     20260924_webauthn_service_role_grants.sql
 
 create extension if not exists pgcrypto;
 
