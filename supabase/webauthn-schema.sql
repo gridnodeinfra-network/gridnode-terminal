@@ -70,11 +70,9 @@ create policy webauthn_credentials_owner_select on public.webauthn_credentials
   for select to authenticated
   using ((select auth.uid()) = user_id);
 
-drop policy if exists webauthn_credentials_owner_update on public.webauthn_credentials;
-create policy webauthn_credentials_owner_update on public.webauthn_credentials
-  for update to authenticated
-  using ((select auth.uid()) = user_id)
-  with check ((select auth.uid()) = user_id);
+-- No owner UPDATE policy: authenticated holds SELECT only on this table
+-- (see the revokes below), so an update policy could never fire. Passkey
+-- mutation is server code + the revocation RPC only. (Audit finding S4.)
 
 revoke all on table public.webauthn_credentials, public.webauthn_audit_log, public.webauthn_challenges, public.webauthn_rate_limits from anon;
 revoke all on table public.webauthn_credentials from authenticated;

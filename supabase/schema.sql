@@ -60,7 +60,13 @@ alter table public.weights add column if not exists shot_id uuid;
 alter table public.weights add column if not exists updated_at timestamptz not null default now();
 
 create index if not exists shots_user_date_idx on public.shots(user_id, date);
-create unique index if not exists shots_user_id_id_unique_idx on public.shots(user_id, id);
+-- No standalone unique index on shots(user_id, id) here: the table above
+-- already declares it as constraint shots_user_id_id_key, and Postgres
+-- builds an identical unique index for the constraint, so a second one
+-- was pure duplication on fresh provisioning (audit finding S3).
+-- Databases built from migrations instead carry the standalone index
+-- shots_user_id_id_unique_idx (migration 20260907120000), which is the
+-- FK target for weights and must NOT be dropped there.
 create index if not exists weights_user_date_idx on public.weights(user_id, date);
 create unique index if not exists weights_user_shot_unique_idx on public.weights(user_id, shot_id) where shot_id is not null;
 create index if not exists weights_shot_idx on public.weights(shot_id);
