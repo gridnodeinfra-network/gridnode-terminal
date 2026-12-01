@@ -212,14 +212,25 @@ function buildProtocolCurve(shots, medId, rangeDays, now, pointCount) {
   const ts = now || Date.now();
   const relevant = (shots || []).filter(s => !s.archived && String(s.med) === String(medId));
   const RANGE_MAP = { '2w': 14, '1m': 30, '3m': 90 };
-  const range = rangeDays === 'all'
+  const resolvedRange = rangeDays === 'all'
     ? Math.max(30, rangeDaysFor(relevant, ts))
     : (RANGE_MAP[rangeDays] || (Number.isFinite(Number(rangeDays)) ? Number(rangeDays) : 30));
+  /* Clamp the resolved window to 1..365 days, never reject: the client
+   * sends preset labels and numbers, and a clamped chart beats a broken
+   * one. Before this clamp a negative range produced a negative nowIndex
+   * (an out-of-range index into points) and a huge range wasted the
+   * point budget on empty time. */
+  const range = Math.min(365, Math.max(1, resolvedRange));
   const start = ts - range * DAY * H * 3600000;
   const end = Math.max(ts + 7 * DAY * H * 3600000, start + (range + 7) * DAY * H * 3600000);
   const span = end - start;
 
-  const markers = relevant.map(s => ({ t: new Date(s.date).getTime(), dose: Number(s.dose) || 0, planned: new Date(s.date).getTime() > ts }))
+  /* Parse each shot date ONCE. The point loops below used to re-parse
+   * every date for every point (count x shots Date constructions per
+   * request). */
+  const shotTs = relevant.map(s => new Date(s.date).getTime());
+
+  const markers = relevant.map((s, i) => ({ t: shotTs[i], dose: Number(s.dose) || 0, planned: shotTs[i] > ts }))
     .filter(m => Number.isFinite(m.t) && m.t >= start - DAY * H * 3600000 && m.t <= end)
     .sort((a, b) => a.t - b.t);
 
@@ -228,8 +239,8 @@ function buildProtocolCurve(shots, medId, rangeDays, now, pointCount) {
   if (model.kind === 'curve') {
     points = Array.from({ length: count }, (_, i) => {
       const time = start + span * i / (count - 1);
-      const level = relevant.reduce((sum, s) => {
-        const elapsedH = (time - new Date(s.date).getTime()) / 3600000;
+      const level = shotTs.reduce((sum, shotT) => {
+        const elapsedH = (time - shotT) / 3600000;
         if (!Number.isFinite(elapsedH) || elapsedH < 0) return sum;
         return sum + relativeLevel(model, elapsedH);
       }, 0);
@@ -239,8 +250,8 @@ function buildProtocolCurve(shots, medId, rangeDays, now, pointCount) {
   } else if (model.kind === 'window') {
     points = Array.from({ length: count }, (_, i) => {
       const time = start + span * i / (count - 1);
-      const inWindow = relevant.some(s => {
-        const elapsedH = (time - new Date(s.date).getTime()) / 3600000;
+      const inWindow = shotTs.some(shotT => {
+        const elapsedH = (time - shotT) / 3600000;
         return model.windows.some(([a, b]) => elapsedH >= a && elapsedH <= b);
       });
       return inWindow ? 0.35 : 0;
