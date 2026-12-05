@@ -962,8 +962,5 @@
 #landing .landing-key-msg { margin: 10px 0 0; min-height: 20px; font: 500 13px/1.5 var(--font-b); color: var(--ink-2); }
 #landing .landing-key-msg[data-tone="error"] { color: var(--brand-red); }
 
-/* the slab watermark is the #gn-phase-ring sprite, not an <img> */
-#landing .slab > svg.slab-mark { height: auto; }
-
 /* back-to-top is a <button> in the app shell */
 #landing .back-top { background: none; border: 0; font: inherit; letter-spacing: inherit; cursor: pointer; padding: 0; }
