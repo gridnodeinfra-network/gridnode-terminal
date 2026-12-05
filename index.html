@@ -21,6 +21,21 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GRID//NODE">
 <meta name="theme-color" content="#050708">
+<meta name="description" content="GRID//NODE is a local-first personal biotech system for tracking GLP-1 protocols, peptides, weight, phases, and user-entered outcomes.">
+<link rel="canonical" href="https://gridnode.network/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GRID//NODE">
+<meta property="og:title" content="GRID//NODE — Your biology. Your timeline. Your grid.">
+<meta property="og:description" content="Local-first tracking for GLP-1 protocols, compound and research grade peptides, weight and phases. Invite-only beta.">
+<meta property="og:url" content="https://gridnode.network/">
+<meta property="og:image" content="https://gridnode.network/assets/brand/social/og-gridnode.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GRID//NODE lockup above the headline Your biology. Your timeline. Your grid.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GRID//NODE — Your biology. Your timeline. Your grid.">
+<meta name="twitter:description" content="Local-first tracking for GLP-1 protocols, peptides, weight and phases. Invite-only beta.">
+<meta name="twitter:image" content="https://gridnode.network/assets/brand/social/og-gridnode.png">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/icons/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icons/favicon-32.png">
@@ -84,6 +99,7 @@
 <link rel="stylesheet" href="./css/native/09-unified-components.css?v=20260918.c67df9d">
 <link rel="stylesheet" href="./css/native/10-motion.css?v=20260918.c67df9d">
 <link rel="stylesheet" href="./css/native/11-ux-states.css?v=20260918.c67df9d">
+<link rel="stylesheet" href="./css/native/13-landing-v2.css?v=20260918.c67df9d">
 
 <link rel="manifest" href="/manifest.json">
 <meta name="description" content="GRID//NODE is a local-first personal biotech system for tracking GLP-1 protocols, peptides, weight, phases, and user-entered outcomes.">
@@ -1734,158 +1750,440 @@ function scrollLandingTo(id) {
 
 
 <div class="screen active" id="landing" role="main">
+  <div class="gn-auth-return" id="gnAuthReturn" role="status" aria-live="polite" hidden><span class="gn-auth-return-label" data-i18n="auth.signingYouIn">SIGNING YOU IN</span><span class="gn-skeleton gn-auth-return-bar" aria-hidden="true"></span></div>
   <div class="landing-shell">
-    <div class="gn-auth-return" id="gnAuthReturn" role="status" aria-live="polite" hidden><span class="gn-auth-return-label" data-i18n="auth.signingYouIn">SIGNING YOU IN</span><span class="gn-skeleton gn-auth-return-bar" aria-hidden="true"></span></div>
-    <section class="landing-hero">
-      <div class="gn-lang-wrap landing-lang-wrap" data-landing-lang></div>
-      <div class="landing-node-mark" aria-label="GRID//NODE NODE mark"><svg aria-hidden="true"><use href="#gn-phase-ring"></use></svg></div>
-      <div class="landing-logo b2b-logo-surface"><img class="gn-b2b-lockup" src="/assets/brand/ui/header-lockup.svg" alt="GRID//NODE horizontal color lockup" width="1900" height="420" decoding="async"></div>
-      <div class="landing-kicker" data-i18n="landing.kicker">// PERSONAL BIOTECH SYSTEM //</div>
-      <h1 class="landing-headline"><span data-i18n="landing.headlineLine1">Your biology.</span><br><span data-i18n="landing.headlineLine2">Your timeline.</span><br><span data-i18n="landing.headlineLine3">Your grid.</span></h1>
-      <p class="landing-wedge" data-i18n-html="landing.realStack"><strong>Most trackers only know pharma GLPs.</strong> GRID//NODE is built for the real stack: compounded, grey market, research.</p>
-      <p class="landing-copy"><span data-i18n="landing.heroCopy">Track GLP-1 protocols, compound and research grade peptides, weight, and the personal biotech patterns that connect them.</span><br><span data-i18n="landing.localCopy">Sign in with Google to sync your grid across every device.</span></p>
-      <div class="landing-phase-visual" aria-hidden="true"><div class="phase-segment-ring"></div><div class="landing-phase-core"><span data-i18n="landing.localFirst">LOCAL-FIRST</span><b data-i18n="landing.systemReady">SYSTEM READY</b></div></div>
-      <div class="landing-cta-row">
-        <button class="landing-btn primary" type="button" onclick="startGridNode()" data-usage="enter_grid_click" data-i18n="landing.enterGrid">ENTER THE GRID</button>
-      </div>
-      <div class="landing-key-card" id="gnWlCard">
-        <div id="gnWlFormWrap">
-          <div class="landing-key-title" data-i18n="landing.keyCardTitle">🗝 GET YOUR NODE KEY</div>
-          <p class="landing-key-body" data-i18n="landing.keyCardBody">Invite-only beta. Leave your email and we will send your NODE KEY when your spot opens. Every request is read by a human.</p>
-          <form class="landing-key-form" id="gnWlForm" onsubmit="return submitLandingWaitlist(event)">
-            <input type="email" id="gnWlEmail" class="landing-key-input" placeholder="name@email.com" data-i18n-ph="otp.emailPlaceholder" autocomplete="email" inputmode="email" aria-label="Email address">
-            <input type="text" id="gnWlHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-            <button type="submit" class="landing-key-btn" id="gnWlBtn" data-usage="request_key_submit" data-i18n="landing.keyCardBtn">REQUEST MY KEY</button>
-          </form>
-          <div class="landing-key-msg" id="gnWlMsg" role="status" aria-live="polite"></div>
-          <p class="landing-key-consent" data-i18n="landing.keyCardConsent">One email when your key opens. No marketing, no spam. Ask us to delete your data anytime at support@gridnode.network.</p>
-        </div>
-        <div id="gnWlDone" style="display:none">
-          <div class="landing-key-title" data-i18n="landing.keyDoneTitle">✓ REQUEST RECEIVED</div>
-          <p class="landing-key-body" data-i18n="landing.keyDoneBody">You're on the list. When your key opens, it lands in this inbox. One email, nothing else.</p>
-        </div>
-      </div>
-      <p class="landing-entry-ways" data-i18n="landing.entryWays">Start on this device · Sync with Google · Invited? Use your NODE KEY</p>
-      <button class="landing-explore-link" type="button" onclick="scrollLandingTo('howItWorks');return false" data-i18n="landing.explore">EXPLORE THE SYSTEM ↓</button>
-      <div class="landing-note landing-trust"><strong data-i18n="landing.trustTitle">Your body. Your data. Your grid.</strong><span data-i18n="landing.trustCopy">Your data lives on this device first. Cloud sync is optional.</span></div>
-<div class="landing-product-preview" role="group" aria-label="GRID//NODE live product preview">
-  <div class="landing-preview-frame">
-    <div class="landing-preview-bar"><span class="landing-preview-dot"></span><span class="landing-preview-dot"></span><span class="landing-preview-dot"></span><span class="landing-preview-tag">GRID//NODE — LIVE</span></div>
-    <img class="landing-preview-shot" id="landingPreviewShot" src="assets/preview-dashboard.png" data-preview-src-en="assets/preview-dashboard.png" data-preview-src-es="assets/preview-dashboard-es.png" alt="GRID//NODE dashboard — SHOTS, Phase Engine, RESULTS" width="1440" height="900" loading="eager" fetchpriority="high" decoding="async">
+  <!-- Landing v2 "instrument panel" (Yahya design, adopted 2026-12-05):
+       same sections, copy and i18n keys as the v1 landing; production
+       wiring preserved (startGridNode, submitLandingWaitlist,
+       scrollLandingTo, openPrivacyPolicy, data-landing-lang hook,
+       gn-theme-toggle-host, landingPreviewShot EN/ES swap).
+       Styles: css/native/13-landing-v2.css, scoped under #landing.
+       Behavior: the inline script at the end of this partial. -->
+  <div class="progress" id="gnProg" aria-hidden="true">
+    <span class="progress-num" id="gnProgNum">00</span>
+    <span class="progress-track"><span class="progress-fill" id="gnProgFill"></span></span>
+    <ol class="progress-ticks">
+      <li data-plate="meetNodki">01</li>
+      <li data-plate="howItWorks">02</li>
+      <li data-plate="systemPlate">03</li>
+      <li data-plate="builtWithPurpose">04</li>
+    </ol>
   </div>
-  <p class="landing-preview-caption" data-i18n="landing.previewCaption">A functioning biotech command system — protocol logs, phase estimates, and trends on your device.</p>
-</div>
+  <div class="rails" aria-hidden="true"></div>
 
-    </section>
-
-    <span id="meetPreem" aria-hidden="true"></span>
-    <section class="landing-section landing-preem" id="meetNodki">
-      <div class="landing-preem-frame">
-        <img class="landing-preem-shot" src="assets/mascot/nodki-hero.webp" alt="NODKI, the GRID//NODE Grid Operator" width="640" height="1098" loading="lazy" decoding="async">
+  <header class="site-header" id="lv2Header">
+    <div class="wrap head">
+      <a class="brand" href="#main" onclick="document.getElementById('landing').scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return false" aria-label="GRID//NODE">
+        <img src="/assets/brand/ui/header-lockup.svg" alt="GRID//NODE" width="1900" height="420" decoding="async">
+      </a>
+      <ul class="status">
+        <li data-i18n="landing.localFirst">LOCAL-FIRST</li>
+        <li data-i18n="landing.systemReady">SYSTEM READY</li>
+      </ul>
+      <div class="head-actions">
+        <div class="gn-theme-toggle-host lv2-theme-host"></div>
+        <div class="gn-lang-wrap landing-lang-wrap" data-landing-lang></div>
+        <button type="button" class="head-cta" data-lv2="focus-key" data-i18n="landing.keyCardBtn">REQUEST MY KEY</button>
       </div>
-      <div class="landing-preem-copy">
-        <p class="landing-kicker" data-i18n="landing.nodkiKicker">// MEET NODKI //</p>
-        <h2 data-i18n="landing.nodkiTitle">The Grid Operator</h2>
-        <p data-i18n="landing.nodkiCopy">NODKI is the Grid Operator, the little robot who runs your corner of the grid. He sees the dose get logged, watches the phase curve move, and keeps the record straight. The grid runs on nodes, and every node is a person keeping a promise to themselves. NODKI stands watch over those promises.</p>
-        <p data-i18n="landing.nodkiTagline">Your body. Your data. Your grid. He just keeps the connection alive.</p>
-      </div>
-    </section>
-
-    <section class="landing-section" id="howItWorks">
-      <h2 data-i18n="landing.whyTitle">Why GRID//NODE Exists</h2>
-      <p data-i18n="landing.why1">Protocol tracking is often spread across notes, screenshots, spreadsheets, calendars, and memory.</p>
-      <p style="margin-top:10px" data-i18n="landing.why2">GRID//NODE begins with GLP-1 protocol tracking, then extends that record into a broader Personal Biotech Operating System for user-entered health protocol data.</p>
-      <p style="margin-top:10px" data-i18n="landing.why3">Beyond GLP-1s, GRID//NODE organizes peptide research records, metabolic tracking, and user-entered protocol history — all in one place, all on your device.</p>
-    </section>
-
-    <section class="landing-section">
-      <h2 data-i18n="landing.systemTitle">The System</h2>
-      <div class="module-stack">
-        <article class="module-card">
-          <h3 data-i18n="landing.homeTitle">HOME</h3>
-          <p><strong data-i18n="landing.homeStrong">Your Phase Engine command view.</strong></p>
-          <p style="margin-top:8px" data-i18n="landing.homeCopy">HOME shows your current phase estimate, protocol curve, and next actions, all grounded in your own logged records.</p>
-        </article>
-
-        <article class="module-card">
-          <h3>SHOTS</h3>
-          <p><strong data-i18n="landing.shotsStrong">Record GLP-1 protocol events in a structured SHOTS history.</strong></p>
-          <p style="margin-top:8px" data-i18n="landing.shotsCopy">Log timing, locations, and notes so each user-entered SHOT adds signal to the rest of GRID//NODE.</p>
-        </article>
-
-        <article class="module-card results">
-          <h3>RESULTS</h3>
-          <p><strong data-i18n="landing.resultsStrong">Understand outcomes from your own recorded protocol history.</strong></p>
-          <p style="margin-top:8px" data-i18n="landing.resultsCopy">RESULTS turns logged SHOTS, weight, symptoms, and notes into outcome-tracking context over time.</p>
-        </article>
-
-        <article class="module-card lab">
-          <h3>LAB</h3>
-          <p><strong data-i18n="landing.labStrong">Biotech utility tools for organizing protocol information.</strong></p>
-          <p style="margin-top:8px" data-i18n="landing.labCopy">LAB is a restrained utility layer for calculators, unit conversions, and educational tools, not medical direction.</p>
-        </article>
-
-        <article class="module-card vault">
-          <h3>VAULT</h3>
-          <p><strong data-i18n="landing.vaultStrong">Your secure personal data core.</strong></p>
-          <p style="margin-top:8px" data-i18n="landing.vaultCopy">VAULT keeps identity, protocol context, settings, and your data ownership controls in one protected place.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="landing-section final-cta">
-      <h2 data-i18n="landing.buildTitle">Build Your Grid</h2>
-      <p data-i18n="landing.buildCopy">Your shots, your weight, your phases. Synced across every device when you sign in.</p>
-      <div class="landing-cta-row" style="margin-top:16px">
-        <button class="landing-btn primary" type="button" onclick="startGridNode()" data-usage="enter_grid_click" data-i18n="landing.enterGrid">ENTER THE GRID</button>
-        <button class="landing-btn secondary" type="button" onclick="startGridNode('newhere')" data-usage="request_key_click" data-i18n="landing.requestKey">🗝 REQUEST A NODE KEY</button>
-        <button class="landing-btn secondary" id="landingBackToTop" type="button" onclick="document.getElementById('landing').scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})" data-i18n="landing.backTop">// BACK TO TOP</button>
-      </div>
-    </section>
-    <section class="landing-section founder-note" id="builtWithPurpose">
-      <h2 data-i18n="landing.builtTitle">Built With Purpose</h2>
-      <p data-i18n="landing.builtCopy">GRID//NODE began as one person trying to understand his own biological timeline. It is being built carefully, independently, and with respect for the people who trust it with their data.</p>
-    </section>
-    <div class="landing-footer" id="trustLayer">
-      <div class="landing-footer-grid">
-        <div class="landing-footer-block">
-          <span class="landing-footer-label" data-i18n="landing.footerSystem">SYSTEM</span>
-          <a href="#builtWithPurpose" onclick="scrollLandingTo('builtWithPurpose');return false" data-i18n="landing.footerAbout">ABOUT</a>
-          <a href="#howItWorks" onclick="scrollLandingTo('howItWorks');return false" data-i18n="landing.footerWhat">WHAT GRID//NODE IS</a>
-          <a href="#boundary" onclick="scrollLandingTo('boundary');return false" data-i18n="landing.footerNot">WHAT GRID//NODE IS NOT</a>
-        </div>
-        <div class="landing-footer-block">
-          <span class="landing-footer-label" data-i18n="landing.footerTrust">TRUST</span>
-          <a href="#privacy" onclick="scrollLandingTo('privacy');return false" data-i18n="landing.footerOwnership">DATA OWNERSHIP</a>
-          <a href="#privacyPolicy" onclick="openPrivacyPolicy();return false" data-i18n="landing.footerPrivacy">PRIVACY</a>
-          <a href="#terms" onclick="scrollLandingTo('terms');return false" data-i18n="landing.footerTerms">TERMS</a>
-          <a href="mailto:support@gridnode.network" data-i18n="landing.footerSupport">SUPPORT</a>
-        </div>
-      </div>
-      <p class="landing-footer-honesty" data-i18n="landing.honesty">Built by one person. Used by a few. That's how good things start.</p>
-      <div id="boundary" class="landing-footer-block">
-        <span class="landing-footer-label" data-i18n="landing.boundaryLabel">SCOPE</span>
-        <p data-i18n="landing.boundaryCopy1">GRID//NODE is a tracking and educational intelligence system.</p>
-        <p data-i18n="landing.boundaryCopy2">GRID//NODE is not a doctor, diagnosis system, treatment system, prescribing tool, or dosing authority.</p>
-        <p data-i18n="landing.notASource">GRID//NODE does not sell, source, or facilitate peptide purchases.</p>
-      </div>
-      <div id="privacy" class="landing-footer-block">
-        <span class="landing-footer-label" data-i18n="landing.privacyLabel">PRIVACY + DATA OWNERSHIP</span>
-        <p data-i18n="landing.privacyCopy1">GRID//NODE stores your record on this device by default. If you connect a cloud account, the workspace is associated with that account so recovery and synchronization can occur.</p>
-        <p data-i18n="landing.privacyCopy2">You can export your records and choose whether to use cloud recovery. GRID//NODE is not a diagnostic or clinical records service.</p>
-      </div>
-      <div id="terms" class="landing-footer-block">
-        <span class="landing-footer-label" data-i18n="landing.termsLabel">TERMS OF USE</span>
-        <p data-i18n="landing.termsCopy1">GRID//NODE provides tracking and educational intelligence for user-entered records. You remain responsible for the accuracy of entries and for medical decisions.</p>
-        <p data-i18n="landing.termsCopy2">Do not use GRID//NODE as a substitute for a licensed clinician, diagnosis, treatment, prescribing, or dosing guidance.</p>
-      </div>
-      <div class="oskar-dedication"><span class="oskar-name">Oskar</span> ♥</div>
     </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="nodes" id="gnNodes" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="kicker" data-i18n="landing.kicker">// PERSONAL BIOTECH SYSTEM //</p>
+      <h1 class="headline" id="hero-title">
+        <span data-i18n="landing.headlineLine1">Your biology.</span>
+        <span data-i18n="landing.headlineLine2">Your timeline.</span>
+        <span data-i18n="landing.headlineLine3">Your grid.</span>
+      </h1>
+
+      <div class="ledger" data-reveal="1">
+        <p class="wedge" data-i18n-html="landing.realStack"><strong>Most trackers only know pharma GLPs.</strong> GRID//NODE is built for the real stack: compounded, grey market, research.</p>
+        <p class="lede"><span data-i18n="landing.heroCopy">Track GLP-1 protocols, compound and research grade peptides, weight, and the personal biotech patterns that connect them.</span> <span data-i18n="landing.localCopy">Sign in with Google to sync your grid across every device.</span></p>
+      </div>
+
+      <div class="command" id="gnWlCard" data-reveal="2">
+        <div class="command-grid" id="gnWlFormWrap">
+          <div class="command-copy">
+            <h2 class="key-title" data-i18n="landing.keyCardTitle">🗝 GET YOUR NODE KEY</h2>
+            <p class="key-body" data-i18n="landing.keyCardBody">Invite-only beta. Leave your email and we will send your NODE KEY when your spot opens. Every request is read by a human.</p>
+          </div>
+          <form class="key-form" id="gnWlForm" onsubmit="return submitLandingWaitlist(event)">
+            <label class="key-label" for="gnWlEmail">Email address</label>
+            <div class="key-row">
+              <input type="email" id="gnWlEmail" class="key-input" placeholder="name@email.com" data-i18n-ph="otp.emailPlaceholder" autocomplete="email" inputmode="email" required>
+              <input type="text" id="gnWlHp" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button type="submit" class="btn btn-primary" id="gnWlBtn" data-usage="request_key_submit" data-i18n="landing.keyCardBtn">REQUEST MY KEY</button>
+            </div>
+            <div class="landing-key-msg" id="gnWlMsg" role="status" aria-live="polite"></div>
+            <p class="key-consent" data-i18n="landing.keyCardConsent">One email when your key opens. No marketing, no spam. Ask us to delete your data anytime at support@gridnode.network.</p>
+          </form>
+        </div>
+        <div class="command-done" id="gnWlDone" style="display:none" role="status" aria-live="polite" tabindex="-1">
+          <p class="key-title" data-i18n="landing.keyDoneTitle">✓ REQUEST RECEIVED</p>
+          <p class="key-body" data-i18n="landing.keyDoneBody">You're on the list. When your key opens, it lands in this inbox. One email, nothing else.</p>
+        </div>
+      </div>
+
+      <div class="hero-meta" data-reveal="3">
+        <button type="button" class="signin-link" onclick="startGridNode()" data-usage="enter_grid_click" data-i18n="landing.enterGrid">ENTER THE GRID</button>
+        <p class="entry-ways" data-i18n="landing.entryWays">Start on this device · Sync with Google · Invited? Use your NODE KEY</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <figure class="console" data-reveal="0">
+        <div class="console-frame">
+          <div class="console-bar">
+            <span class="console-tag"><span class="console-dot" aria-hidden="true"></span>GRID//NODE — LIVE</span>
+            <span class="console-scope">SHOTS · PHASE ENGINE · RESULTS</span>
+          </div>
+          <img class="console-shot" id="landingPreviewShot" src="assets/preview-dashboard.png" data-preview-src-en="assets/preview-dashboard.png" data-preview-src-es="assets/preview-dashboard-es.png" alt="GRID//NODE dashboard — SHOTS, Phase Engine, RESULTS" width="1440" height="900" fetchpriority="high" decoding="async">
+          <span class="console-scan" aria-hidden="true"></span>
+        </div>
+        <figcaption class="console-caption" data-i18n="landing.previewCaption">A functioning biotech command system — protocol logs, phase estimates, and trends on your device.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Data ownership">
+    <div class="wrap" data-reveal="0">
+      <p class="statement" data-i18n="landing.trustTitle">Your body. Your data. Your grid.</p>
+      <p class="statement-sub" data-i18n="landing.trustCopy">Your data lives on this device first. Cloud sync is optional.</p>
+    </div>
+  </section>
+
+  <span id="meetPreem" aria-hidden="true"></span>
+  <section class="plate plate--nodki" id="meetNodki" aria-labelledby="nodki-title">
+    <div class="nodki-copy" data-reveal="0">
+      <div class="plate-head" data-reveal="0">
+        <span class="plate-index">01</span>
+        <p class="kicker" data-i18n="landing.nodkiKicker">// MEET NODKI //</p>
+      </div>
+      <h2 class="section-title" id="nodki-title" data-i18n="landing.nodkiTitle">The Grid Operator</h2>
+      <p class="body-lg" data-i18n="landing.nodkiCopy">NODKI is the Grid Operator, the little robot who runs your corner of the grid. He sees the dose get logged, watches the phase curve move, and keeps the record straight. The grid runs on nodes, and every node is a person keeping a promise to themselves. NODKI stands watch over those promises.</p>
+      <p class="pull" data-i18n="landing.nodkiTagline">Your body. Your data. Your grid. He just keeps the connection alive.</p>
+    </div>
+    <figure class="nodki-media" data-reveal="1">
+      <img src="assets/mascot/nodki-hero.webp" alt="NODKI, the GRID//NODE Grid Operator" width="640" height="1098" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <section class="plate" id="howItWorks" aria-labelledby="why-title">
+    <div class="wrap split">
+      <div class="split-head" data-reveal="0">
+        <div class="plate-head" data-reveal="0">
+          <span class="plate-index">02</span>
+          <span class="plate-tag">ORIGIN</span>
+        </div>
+        <h2 class="section-title" id="why-title" data-i18n="landing.whyTitle">Why GRID//NODE Exists</h2>
+      </div>
+      <div class="split-body prose" data-reveal="1">
+        <p data-i18n="landing.why1">Protocol tracking is often spread across notes, screenshots, spreadsheets, calendars, and memory.</p>
+        <p data-i18n="landing.why2">GRID//NODE begins with GLP-1 protocol tracking, then extends that record into a broader Personal Biotech Operating System for user-entered health protocol data.</p>
+        <p data-i18n="landing.why3">Beyond GLP-1s, GRID//NODE organizes peptide research records, metabolic tracking, and user-entered protocol history — all in one place, all on your device.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate" id="systemPlate" aria-labelledby="system-title">
+    <div class="wrap">
+      <div class="plate-head" data-reveal="0">
+        <span class="plate-index">03</span>
+        <span class="plate-tag">MODULES</span>
+      </div>
+      <h2 class="section-title" id="system-title" data-i18n="landing.systemTitle">The System</h2>
+
+      <div class="spec">
+        <article data-reveal="0" class="spec-row home">
+          <span class="spec-index">01</span>
+          <h3 class="spec-name" data-i18n="landing.homeTitle">HOME</h3>
+          <div class="spec-body">
+            <p class="spec-strong" data-i18n="landing.homeStrong">Your Phase Engine command view.</p>
+            <p data-i18n="landing.homeCopy">HOME shows your current phase estimate, protocol curve, and next actions, all grounded in your own logged records.</p>
+          </div>
+        </article>
+        <article data-reveal="0" class="spec-row shots">
+          <span class="spec-index">02</span>
+          <h3 class="spec-name">SHOTS</h3>
+          <div class="spec-body">
+            <p class="spec-strong" data-i18n="landing.shotsStrong">Record GLP-1 protocol events in a structured SHOTS history.</p>
+            <p data-i18n="landing.shotsCopy">Log timing, locations, and notes so each user-entered SHOT adds signal to the rest of GRID//NODE.</p>
+          </div>
+        </article>
+        <article data-reveal="0" class="spec-row results">
+          <span class="spec-index">03</span>
+          <h3 class="spec-name">RESULTS</h3>
+          <div class="spec-body">
+            <p class="spec-strong" data-i18n="landing.resultsStrong">Understand outcomes from your own recorded protocol history.</p>
+            <p data-i18n="landing.resultsCopy">RESULTS turns logged SHOTS, weight, symptoms, and notes into outcome-tracking context over time.</p>
+          </div>
+        </article>
+        <article data-reveal="0" class="spec-row lab">
+          <span class="spec-index">04</span>
+          <h3 class="spec-name">LAB</h3>
+          <div class="spec-body">
+            <p class="spec-strong" data-i18n="landing.labStrong">Biotech utility tools for organizing protocol information.</p>
+            <p data-i18n="landing.labCopy">LAB is a restrained utility layer for calculators, unit conversions, and educational tools, not medical direction.</p>
+          </div>
+        </article>
+        <article data-reveal="0" class="spec-row vault">
+          <span class="spec-index">05</span>
+          <h3 class="spec-name">VAULT</h3>
+          <div class="spec-body">
+            <p class="spec-strong" data-i18n="landing.vaultStrong">Your secure personal data core.</p>
+            <p data-i18n="landing.vaultCopy">VAULT keeps identity, protocol context, settings, and your data ownership controls in one protected place.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slab" aria-labelledby="build-title">
+    <svg class="slab-mark" aria-hidden="true"><use href="#gn-phase-ring"></use></svg>
+    <div class="wrap slab-grid" data-reveal="0">
+      <div>
+        <p class="slab-kicker">// NODE KEY //</p>
+        <h2 class="slab-title" id="build-title" data-i18n="landing.buildTitle">Build Your Grid</h2>
+      </div>
+      <div class="slab-side">
+        <p data-i18n="landing.buildCopy">Your shots, your weight, your phases. Synced across every device when you sign in.</p>
+        <div class="slab-actions">
+          <button type="button" class="btn btn-ink" onclick="startGridNode('newhere')" data-usage="request_key_click" data-i18n="landing.requestKey">🗝 REQUEST A NODE KEY</button>
+          <button type="button" class="btn btn-ink-line" onclick="startGridNode()" data-usage="enter_grid_click" data-i18n="landing.enterGrid">ENTER THE GRID</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate plate--last" id="builtWithPurpose" aria-labelledby="built-title">
+    <div class="wrap split">
+      <div class="split-head" data-reveal="0">
+        <div class="plate-head" data-reveal="0">
+          <span class="plate-index">04</span>
+          <span class="plate-tag">FOUNDER</span>
+        </div>
+        <h2 class="section-title" id="built-title" data-i18n="landing.builtTitle">Built With Purpose</h2>
+      </div>
+      <div class="split-body" data-reveal="1">
+        <p class="body-lg" data-i18n="landing.builtCopy">GRID//NODE began as one person trying to understand his own biological timeline. It is being built carefully, independently, and with respect for the people who trust it with their data.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="trustLayer">
+    <div class="wrap">
+      <div class="footer-top">
+        <nav class="footer-nav" aria-label="System">
+          <h2 class="footer-label" data-i18n="landing.footerSystem">SYSTEM</h2>
+          <ul>
+            <li><a href="#builtWithPurpose" onclick="scrollLandingTo('builtWithPurpose');return false" data-i18n="landing.footerAbout">ABOUT</a></li>
+            <li><a href="#howItWorks" onclick="scrollLandingTo('howItWorks');return false" data-i18n="landing.footerWhat">WHAT GRID//NODE IS</a></li>
+            <li><a href="#boundary" onclick="scrollLandingTo('boundary');return false" data-i18n="landing.footerNot">WHAT GRID//NODE IS NOT</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Trust">
+          <h2 class="footer-label" data-i18n="landing.footerTrust">TRUST</h2>
+          <ul>
+            <li><a href="#privacy" onclick="scrollLandingTo('privacy');return false" data-i18n="landing.footerOwnership">DATA OWNERSHIP</a></li>
+            <li><a href="#privacyPolicy" onclick="openPrivacyPolicy();return false" data-i18n="landing.footerPrivacy">PRIVACY</a></li>
+            <li><a href="#terms" onclick="scrollLandingTo('terms');return false" data-i18n="landing.footerTerms">TERMS</a></li>
+            <li><a href="mailto:support@gridnode.network" data-i18n="landing.footerSupport">SUPPORT</a></li>
+          </ul>
+        </nav>
+        <p class="honesty" data-i18n="landing.honesty">Built by one person. Used by a few. That's how good things start.</p>
+      </div>
+
+      <div class="footer-legal">
+        <section id="boundary" aria-labelledby="scope-label">
+          <h2 class="footer-label" id="scope-label" data-i18n="landing.boundaryLabel">SCOPE</h2>
+          <p data-i18n="landing.boundaryCopy1">GRID//NODE is a tracking and educational intelligence system.</p>
+          <p data-i18n="landing.boundaryCopy2">GRID//NODE is not a doctor, diagnosis system, treatment system, prescribing tool, or dosing authority.</p>
+          <p data-i18n="landing.notASource">GRID//NODE does not sell, source, or facilitate peptide purchases.</p>
+        </section>
+        <section id="privacy" aria-labelledby="privacy-label">
+          <h2 class="footer-label" id="privacy-label" data-i18n="landing.privacyLabel">PRIVACY + DATA OWNERSHIP</h2>
+          <p data-i18n="landing.privacyCopy1">GRID//NODE stores your record on this device by default. If you connect a cloud account, the workspace is associated with that account so recovery and synchronization can occur.</p>
+          <p data-i18n="landing.privacyCopy2">You can export your records and choose whether to use cloud recovery. GRID//NODE is not a diagnostic or clinical records service.</p>
+        </section>
+        <section id="terms" aria-labelledby="terms-label">
+          <h2 class="footer-label" id="terms-label" data-i18n="landing.termsLabel">TERMS OF USE</h2>
+          <p data-i18n="landing.termsCopy1">GRID//NODE provides tracking and educational intelligence for user-entered records. You remain responsible for the accuracy of entries and for medical decisions.</p>
+          <p data-i18n="landing.termsCopy2">Do not use GRID//NODE as a substitute for a licensed clinician, diagnosis, treatment, prescribing, or dosing guidance.</p>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="oskar">Oskar &#9829;</span>
+        <button class="back-top" type="button" onclick="document.getElementById('landing').scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})" data-i18n="landing.backTop">// BACK TO TOP</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* Landing v2 behavior (Yahya prototype, adapted to the app shell):
+     the scroll container is #landing, not the window; the theme control
+     is production's GN_THEME host; the canvas recolors by watching the
+     html data-theme attribute production toggles. */
+  (function () {
+    var landing = document.getElementById('landing');
+    if (!landing) return;
+    landing.classList.add('lv2-on');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    landing.querySelectorAll('[data-lv2="focus-key"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = document.getElementById('gnWlCard');
+        var input = document.getElementById('gnWlEmail');
+        if (card) card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        if (input) input.focus({ preventScroll: true });
+      });
+    });
+
+    /* progress rail + sticky header state, one rAF-throttled scroll pass */
+    var header = document.getElementById('lv2Header');
+    var fill = document.getElementById('gnProgFill');
+    var num = document.getElementById('gnProgNum');
+    var railEl = document.getElementById('gnProg');
+    var ticks = Array.prototype.slice.call(landing.querySelectorAll('.progress-ticks li'));
+    var plates = ticks.map(function (li) { return document.getElementById(li.getAttribute('data-plate')); });
+    var slab = landing.querySelector('.slab');
+    var hero = landing.querySelector('.hero');
+    var queued = false;
+    function onScroll() {
+      queued = false;
+      var max = landing.scrollHeight - landing.clientHeight;
+      if (fill) fill.style.transform = 'scaleY(' + (max > 0 ? Math.min(1, Math.max(0, landing.scrollTop / max)) : 0) + ')';
+      if (header && hero) header.classList.toggle('is-stuck', hero.getBoundingClientRect().bottom < 120);
+      var active = 0;
+      plates.forEach(function (p, i) {
+        if (p && p.getBoundingClientRect().top < window.innerHeight * 0.45) active = i + 1;
+      });
+      if (num) num.textContent = active ? '0' + active : '00';
+      ticks.forEach(function (li, i) { li.classList.toggle('is-on', i < active); });
+      if (railEl && slab) {
+        var s = slab.getBoundingClientRect();
+        railEl.classList.toggle('is-hidden', s.top < window.innerHeight * 0.6 && s.bottom > 0);
+      }
+    }
+    landing.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+
+    /* scroll reveal */
+    var revealEls = landing.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    }
+
+    /* node field behind the hero */
+    var canvas = document.getElementById('gnNodes');
+    if (canvas && canvas.getContext) {
+      var ctx = canvas.getContext('2d'), w = 0, h = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+      var pts = [], raf = null, live = true, mouse = { x: -9999, y: -9999 };
+      var cyan = '#00D4FF', red = '#FF3B3B';
+      function recolor() {
+        var cs = getComputedStyle(landing);
+        cyan = cs.getPropertyValue('--brand-cyan').trim() || cyan;
+        red = cs.getPropertyValue('--brand-red').trim() || red;
+        draw();
+      }
+      function seed() {
+        var n = Math.max(26, Math.min(72, Math.round(w * h / 26000)));
+        pts = [];
+        for (var i = 0; i < n; i++) {
+          pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: Math.random() * 1.5 + .8, red: Math.random() < .2 });
+        }
+      }
+      function size() {
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        seed(); draw();
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < pts.length; i++) {
+          for (var j = i + 1; j < pts.length; j++) {
+            var a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 170) {
+              var mx = (a.x + b.x) / 2 - mouse.x, my = (a.y + b.y) / 2 - mouse.y;
+              var near = Math.max(0, 1 - Math.sqrt(mx * mx + my * my) / 220);
+              ctx.globalAlpha = Math.min(.6, (1 - d / 170) * .32 + near * .35);
+              ctx.strokeStyle = (a.red || b.red) ? red : cyan;
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+        }
+        for (var k = 0; k < pts.length; k++) {
+          var p = pts[k];
+          ctx.globalAlpha = .85;
+          ctx.fillStyle = p.red ? red : cyan;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      function step() {
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
+        draw();
+        raf = requestAnimationFrame(step);
+      }
+      function play() { if (!raf && live && !reduce) raf = requestAnimationFrame(step); }
+      function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+      size();
+      window.addEventListener('resize', size);
+      if (!reduce) {
+        window.addEventListener('pointermove', function (e) {
+          var r = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+        }, { passive: true });
+        document.documentElement.addEventListener('pointerleave', function () { mouse.x = -9999; mouse.y = -9999; });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) {
+            live = en[0].isIntersecting;
+            if (live) play(); else stop();
+          }, { threshold: 0 }).observe(canvas);
+        }
+        play();
+      }
+      if ('MutationObserver' in window) {
+        new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+      recolor();
+    }
+
+    /* press / to jump to the key request */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!landing.classList.contains('active')) return;
+      var t = document.activeElement;
+      if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      var input = document.getElementById('gnWlEmail');
+      if (!input) return;
+      e.preventDefault();
+      input.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      input.focus({ preventScroll: true });
+    });
+  })();
+  </script>
   </div>
 </div>
-
-
-
 <div class="screen" id="boot" role="main">
   <div class="boot-command-deck" role="status" aria-live="polite" aria-label="GRID//NODE Personal Biotech Operating System initialization">
     <div class="boot-deck-kicker"><span data-i18n="boot.kicker">PERSONAL BIOTECH OPERATING SYSTEM</span><b data-i18n="boot.statusInitializing">INITIALIZING</b></div>
