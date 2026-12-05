@@ -329,6 +329,41 @@
       }
     },
     '__CURRENT_BUILD__': {
+      version: '1.4.6', title: 'INSTRUMENT PANEL', date: '2026-12-05',
+      en: {
+        NEW: [
+          'The landing page is rebuilt as an instrument panel: a live node field behind the headline, a framed console view of the real dashboard, a scroll progress rail that tracks the sections, and a full-width NODE KEY slab. Same words, same sections, sharper machine.',
+          'Sharing a GRID//NODE link now shows a proper preview card with the GRID//NODE lockup and headline instead of a bare URL.'
+        ],
+        IMPROVED: [
+          'The key request card now sits in a command bar directly under the headline, with a proper email label and a sticky header that keeps REQUEST MY KEY one tap away while you read.',
+          'The NODE KEY slab now carries the GN emblem itself as its ghosted watermark, the full brand mark instead of a generic ring.'
+        ],
+        FIXED: [
+          'The dashboard shot in the console frame no longer ends on a half-sliced section heading: the frame now crops the capture at its last clean line in both languages.'
+        ],
+        ACCESSIBILITY: [
+          'Nothing on the landing page is smaller than 12px anymore, the red action buttons now use near-black labels that pass contrast checks in both themes, and every animation respects reduced-motion settings.'
+        ]
+      },
+      es: {
+        NEW: [
+          'La página principal se reconstruyó como un panel de instrumentos: un campo de nodos vivo tras el titular, una vista en consola del panel real, una guía de progreso que sigue las secciones y una franja amplia de NODE KEY. Las mismas palabras, las mismas secciones, una máquina más afilada.',
+          'Compartir un enlace de GRID//NODE ahora muestra una tarjeta de vista previa con el logotipo y el titular de GRID//NODE en lugar de una URL pelada.'
+        ],
+        IMPROVED: [
+          'La tarjeta de solicitud de clave ahora vive en una barra de comando justo bajo el titular, con una etiqueta de correo como debe ser y un encabezado fijo que mantiene SOLICITAR MI CLAVE a un toque mientras lees.',
+          'La franja de NODE KEY ahora lleva el emblema GN en sí como marca de agua fantasma, la marca completa en lugar de un anillo genérico.'
+        ],
+        FIXED: [
+          'La captura del tablero en la consola ya no termina en un título de sección cortado por la mitad: el marco ahora recorta la captura en su última línea limpia en ambos idiomas.'
+        ],
+        ACCESSIBILITY: [
+          'Ya nada en la página principal baja de 12px, los botones rojos de acción ahora usan texto casi negro que supera las pruebas de contraste en ambos temas, y cada animación respeta el ajuste de movimiento reducido.'
+        ]
+      }
+    },
+    '20261205.f29f1c8': {
       version: '1.4.5', title: 'INSTRUMENT PANEL', date: '2026-12-05',
       en: {
         NEW: [

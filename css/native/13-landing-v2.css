@@ -964,3 +964,12 @@
 
 /* back-to-top is a <button> in the app shell */
 #landing .back-top { background: none; border: 0; font: inherit; letter-spacing: inherit; cursor: pointer; padding: 0; }
+
+
+/* console shot crop: both dashboard captures are full app viewports whose
+   bottom edge is cluttered by the app nav overlapping the next section.
+   The frame shows the capture down to the dark gap above that zone:
+   EN ends after the streak banner, ES after the registrar buttons.
+   Per-language ratio because the two captures have different heights. */
+#landing .console-shot { aspect-ratio: 1440 / 812; object-fit: cover; object-position: top center; }
+html[lang^="es"] #landing .console-shot { aspect-ratio: 1440 / 866; }

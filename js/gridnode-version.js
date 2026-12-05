@@ -6,11 +6,11 @@
 (function () {
   'use strict';
   window.GN_VERSION = Object.freeze({
-    APP_VERSION: '1.4.5',
+    APP_VERSION: '1.4.6',
     APP_BUILD: '20260907.1',
-    semver: '1.4.5',
+    semver: '1.4.6',
     release: '20260907.1',
-    title: 'V1.4.5 — INSTRUMENT PANEL',
+    title: 'V1.4.6 — INSTRUMENT PANEL',
     date: '2026-12-05'
   });
 })();
